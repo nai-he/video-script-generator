@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>剪辑文案生成 Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar" aria-label="模型与分段设置">
+        <div class="brand">
+          <div class="mark">剪</div>
+          <div>
+            <h1>剪辑文案生成 Agent</h1>
+            <p>输入原文，按秒数拆成可剪辑口播脚本。</p>
+          </div>
+        </div>
+
+        <div class="api-status" aria-label="AI 接口状态">
+          AI 接口配置由后端 .env 文件提供，页面不显示敏感配置。
+        </div>
+
+        <div class="settings-grid">
+          <label>
+            <span>每段秒数</span>
+            <input id="secondsPerSegment" type="number" min="1" step="0.5" value="5" />
+          </label>
+          <label>
+            <span>固定段数</span>
+            <input id="segmentCount" type="number" min="1" step="1" placeholder="自动" />
+          </label>
+          <label>
+            <span>语速字数/秒</span>
+            <input id="charsPerSecond" type="number" min="1" step="0.5" value="4.5" />
+          </label>
+          <label>
+            <span>平台</span>
+            <select id="platform">
+              <option>抖音</option>
+              <option>视频号</option>
+              <option>小红书</option>
+              <option>B站</option>
+              <option>快手</option>
+            </select>
+          </label>
+          <label>
+            <span>文案类型</span>
+            <select id="style">
+              <option>多个短动漫视频</option>
+              <option>口播剪辑</option>
+              <option>种草带货</option>
+              <option>知识科普</option>
+              <option>情绪共鸣</option>
+              <option>剧情解说</option>
+            </select>
+          </label>
+          <label>
+            <span>语气</span>
+            <input id="tone" type="text" value="清晰、有吸引力" />
+          </label>
+          <label>
+            <span>图片前缀</span>
+            <input id="imageLabelPrefix" type="text" value="图" />
+          </label>
+          <label>
+            <span>起始图号</span>
+            <input id="imageStartIndex" type="number" min="1" step="1" value="1" />
+          </label>
+          <label>
+            <span>尾帧前缀</span>
+            <input id="tailFramePrefix" type="text" value="图finally" />
+          </label>
+          <label class="wide-setting">
+            <span>每段末尾要求</span>
+            <input id="videoRequirement" type="text" value="生成无背景音乐的16：9视频。" />
+          </label>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel input-panel">
+          <div class="panel-head">
+            <h2>原始文字</h2>
+            <div class="switch-row">
+              <label class="switch">
+                <input id="useAi" type="checkbox" checked />
+                <span>AI 润色</span>
+              </label>
+              <button id="fillDemo" class="ghost" type="button">示例</button>
+            </div>
+          </div>
+          <textarea id="sourceText" placeholder="把需要改写和拆分的文字粘贴到这里..."></textarea>
+          <div class="action-row">
+            <div id="stats" class="stats">0 字，预计 0 段</div>
+            <button id="generate" type="button">生成文案</button>
+          </div>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="panel-head">
+            <div>
+              <h2>分段脚本</h2>
+              <p id="resultMeta">等待生成</p>
+            </div>
+            <div class="button-row">
+              <button id="copyDoubao" class="ghost" type="button">复制豆包</button>
+              <button id="copyScript" class="ghost" type="button">复制口播</button>
+              <button id="downloadJson" class="ghost" type="button">导出 JSON</button>
+            </div>
+          </div>
+          <div id="notice" class="notice" hidden></div>
+          <div id="segments" class="segments empty">
+            <div class="empty-state">
+              <strong>还没有脚本</strong>
+              <span>填入文字后点击生成，时间码会按你的秒数设置自动排好。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
