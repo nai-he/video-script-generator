@@ -1,3 +1,13 @@
 .env
 __pycache__/
 *.pyc
+
+# IDE
+.idea/
+.vscode/
+
+# Local skills
+常用skills/
+
+# Temp scripts
+take_screenshots.py
